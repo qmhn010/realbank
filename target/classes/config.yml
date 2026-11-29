@@ -1,0 +1,49 @@
+# RealBank 1.12.2 银行插件配置
+# 所有利息都按「小时」计算，服务器每小时自动结算一次。
+
+# 货币符号（只用于部分提示）
+currency-symbol: '＄'
+
+# 存款
+deposit:
+  # 每小时的存款利率（0.0005 = 每小时 0.05%，一天约 1.2%）
+  # 想更小就调低，例如 0.0001
+  hourly-rate: 0.0005
+  # 单人银行存款上限
+  max-balance: 10000000
+
+# 贷款
+loan:
+  # 每小时的贷款利息（0.001 = 每小时 0.1%）
+  # 利息 = 本金 × 小时利率 × 期限小时，到期一次性还本付息
+  hourly-rate: 0.001
+  # 单笔借款金额区间
+  min-amount: 500
+  max-amount: 500000
+  # 可选期限（小时）：24 = 1天，72 = 3天，168 = 7天
+  terms-hours: [24, 72, 168]
+  # 可借额度 = base-limit + 存款 × per-deposit（最高 max-amount）
+  base-limit: 2000
+  per-deposit: 0.5
+  # 同时最多几笔未还贷款
+  max-active: 2
+
+# 经济
+economy:
+  # 存款时允许把 Essentials 钱包余额扣成负数（透支存钱）
+  allow-negative-deposit: true
+
+# 结算
+settle:
+  # 每隔多少秒检查一次（真正计息仍按自然小时）
+  check-seconds: 60
+  # 离线太久最多补算多少小时利息
+  max-catchup-hours: 72
+
+# 界面
+gui:
+  refresh-seconds: 5
+
+# 上限
+limits:
+  tx-history: 120

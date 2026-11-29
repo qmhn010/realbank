@@ -1,0 +1,22 @@
+name: RealBank
+main: com.dshbank.BankPlugin
+version: 1.0.0
+description: RealBank - deposit, loan, credit and GUI banking
+author: DSH
+api-version: 1.12
+load: POSTWORLD
+depend: [Vault]
+softdepend: [Essentials, PlaceholderAPI]
+commands:
+  bank:
+    description: Open the bank GUI or use bank commands
+    aliases: [yinhang, bankgui]
+    usage: /bank
+    permission: realbank.use
+permissions:
+  realbank.use:
+    description: Allow using the bank
+    default: true
+  realbank.admin:
+    description: Bank administrator
+    default: op
